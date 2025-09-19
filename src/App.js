@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addTodo, deleteTodo, editTodo } from './counterSlice';
 
+import TodoInput from './components/TodoInput';
+
 const App = () => {
   const [task, setTask] = useState('');
   const [editTaskId, setEditTaskId] = useState(null);
@@ -54,26 +56,13 @@ const App = () => {
     <div style={{ padding: '20px', position: 'relative' }}>
       <h2>TO-DO LIST</h2>
 
-      <input
-        type="text"
-        value={task}
-        placeholder="Enter a task"
-        onChange={(e) => setTask(e.target.value)}
+      <TodoInput
+        task={task}
+        onChange={setTask}
+        editing={editTaskId !== null}
+        onSubmit={editTaskId === null ? handleAdd : handleEditSave}
+        onCancel={handleCancelEdit}
       />
-      {editTaskId === null ? (
-        <button style={{ marginLeft: '10px' }} onClick={handleAdd}>
-          Add Task
-        </button>
-      ) : (
-        <>
-          <button style={{ marginLeft: '10px' }} onClick={handleEditSave}>
-            Save
-          </button>
-          <button style={{ marginLeft: '5px' }} onClick={handleCancelEdit}>
-            Cancel
-          </button>
-        </>
-      )}
 
       <ol>
         {todos.map((todo) => (
