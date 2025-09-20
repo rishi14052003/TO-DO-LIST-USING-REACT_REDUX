@@ -1,38 +1,45 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.todo-app {
+  box-sizing: border-box;
   min-height: 100vh;
+  background: #f5f7fa;
+  color: #202c38;
+}
+
+.todo-app > * {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.todo-input, .todo-item, .dialog-actions {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  flex-wrap: wrap;
+  gap: .5rem;
 }
 
-.App-link {
-  color: #61dafb;
+.todo-app input, .todo-app button, .todo-app select {
+  font: inherit;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.todo-input input, .todo-text {
+  flex: 1 1 12rem;
+  min-width: 0;
 }
+
+.todo-text { overflow-wrap: anywhere; }
+.todo-app ol { padding: 0; }
+
+.todo-app button, .todo-input input, .todo-app select {
+  background: #fff;
+  color: inherit;
+  padding: .45rem .75rem;
+  border: 1px solid #8b98a5;
+  border-radius: .4rem;
+}
+
+.todo-app button { cursor: pointer; }
+.todo-app :focus-visible { outline: 3px solid #246ac2; outline-offset: 2px; }
+.todo-item { background: #fff; border-radius: .5rem; padding: .75rem; }
+.delete-dialog { padding: 1.25rem; border: 0; border-radius: .5rem; }
+.delete-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dialog-actions { justify-content: flex-end; }

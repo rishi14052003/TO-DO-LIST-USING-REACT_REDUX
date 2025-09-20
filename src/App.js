@@ -4,6 +4,7 @@ import { addTodo, deleteTodo, editTodo } from './counterSlice';
 
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import TodoItem from './components/TodoItem';
+import './App.css';
 import TodoInput from './components/TodoInput';
 
 const App = () => {
@@ -55,7 +56,7 @@ const App = () => {
   };
 
   return (
-    <div style={{ padding: '20px', position: 'relative' }}>
+    <div className="todo-app" style={{ padding: '20px', position: 'relative' }}>
       <h2>TO-DO LIST</h2>
 
       <TodoInput
