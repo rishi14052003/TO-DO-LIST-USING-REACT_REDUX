@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addTodo, deleteTodo, editTodo } from './counterSlice';
 
+import TodoItem from './components/TodoItem';
 import TodoInput from './components/TodoInput';
 
 const App = () => {
@@ -66,15 +67,7 @@ const App = () => {
 
       <ol>
         {todos.map((todo) => (
-          <li key={todo.id} style={{ margin: '10px 0' }}>
-            {todo.text}
-            <button style={{ marginLeft: '10px' }} onClick={() => handleEdit(todo.id, todo.text)}>
-              Edit
-            </button>
-            <button style={{ marginLeft: '5px' }} onClick={() => handleDelete(todo.id)}>
-              Delete
-            </button>
-          </li>
+          <TodoItem key={todo.id} todo={todo} onEdit={handleEdit} onDelete={handleDelete} />
         ))}
       </ol>
 
