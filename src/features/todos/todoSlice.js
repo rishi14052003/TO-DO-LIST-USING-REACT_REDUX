@@ -9,7 +9,7 @@ const todoSlice = createSlice({
         return { payload: { id: nanoid(), text } };
       },
       reducer(state, action) {
-        state.push(action.payload);
+        state.push({ ...action.payload, completed: false });
       },
     },
     deleteTodo: (state, action) => {
