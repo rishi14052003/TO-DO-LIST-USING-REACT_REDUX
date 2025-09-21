@@ -1,11 +1,16 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, nanoid } from '@reduxjs/toolkit';
 
 const todoSlice = createSlice({
   name: 'todos',
   initialState: [],
   reducers: {
-    addTodo: (state, action) => {
-      state.push({ id: Date.now(), text: action.payload });
+    addTodo: {
+      prepare(text) {
+        return { payload: { id: nanoid(), text } };
+      },
+      reducer(state, action) {
+        state.push(action.payload);
+      },
     },
     deleteTodo: (state, action) => {
       return state.filter(todo => todo.id !== action.payload);
