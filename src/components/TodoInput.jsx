@@ -8,6 +8,12 @@ export default function TodoInput({ task, onChange, editing, onSubmit, onCancel 
         aria-label="Task"
         value={task}
         placeholder="Enter a task"
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            onSubmit();
+          }
+        }}
         onChange={(event) => onChange(event.target.value)}
       />
       <button style={{ marginLeft: '10px' }} onClick={onSubmit}>
