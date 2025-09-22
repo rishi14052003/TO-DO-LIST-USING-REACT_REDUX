@@ -56,7 +56,7 @@ const App = () => {
   };
 
   return (
-    <div className="todo-app" style={{ padding: '20px', position: 'relative' }}>
+    <div className="todo-app">
       <h2>TO-DO LIST</h2>
 
       <TodoInput

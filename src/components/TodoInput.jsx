@@ -16,7 +16,7 @@ export default function TodoInput({ task, onChange, editing, onSubmit, onCancel 
         }}
         onChange={(event) => onChange(event.target.value)}
       />
-      <button style={{ marginLeft: '10px' }} onClick={onSubmit}>
+      <button onClick={onSubmit}>
         {editing ? 'Save' : 'Add Task'}
       </button>
       {editing && <button onClick={onCancel}>Cancel</button>}

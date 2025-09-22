@@ -1,6 +1,7 @@
 .todo-app {
   box-sizing: border-box;
   min-height: 100vh;
+  padding: 1.25rem;
   background: #f5f7fa;
   color: #202c38;
 }
@@ -39,7 +40,7 @@
 
 .todo-app button { cursor: pointer; }
 .todo-app :focus-visible { outline: 3px solid #246ac2; outline-offset: 2px; }
-.todo-item { background: #fff; border-radius: .5rem; padding: .75rem; }
+.todo-item { margin-block: .625rem; background: #fff; border-radius: .5rem; padding: .75rem; }
 .delete-dialog { padding: 1.25rem; border: 0; border-radius: .5rem; }
 .delete-dialog::backdrop { background: rgb(0 0 0 / 45%); }
 .dialog-actions { justify-content: flex-end; }
