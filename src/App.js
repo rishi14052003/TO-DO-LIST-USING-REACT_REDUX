@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addTodo, deleteTodo, editTodo } from './features/todos/todoSlice';
+import { addTodo, deleteTodo, editTodo, selectTodos } from './features/todos/todoSlice';
 
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import TodoItem from './components/TodoItem';
@@ -13,7 +13,7 @@ const App = () => {
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
 
   const dispatch = useDispatch();
-  const todos = useSelector((state) => state.todos);
+  const todos = useSelector(selectTodos);
 
   const handleAdd = () => {
     if (task.trim()) {

@@ -30,4 +30,5 @@ const todoSlice = createSlice({
 });
 
 export const { addTodo, deleteTodo, editTodo, toggleTodo } = todoSlice.actions;
+export const selectTodos = (state) => state.todos;
 export default todoSlice.reducer;
