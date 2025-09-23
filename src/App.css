@@ -47,3 +47,6 @@
 
 .todo-label { display: flex; align-items: center; gap: .5rem; flex: 1 1 12rem; min-width: 0; }
 .is-complete { text-decoration: line-through; }
+
+.todo-filters { display: flex; gap: .5rem; margin-block: 1rem .5rem; }
+.todo-filters [aria-pressed="true"] { background: #234c78; color: white; }

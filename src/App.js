@@ -8,12 +8,19 @@ import './App.css';
 import TodoInput from './components/TodoInput';
 
 const App = () => {
+  const [filter, setFilter] = useState('all');
   const [task, setTask] = useState('');
   const [editTaskId, setEditTaskId] = useState(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
 
   const dispatch = useDispatch();
   const todos = useSelector(selectTodos);
+
+  const visibleTodos = todos.filter((todo) => {
+    if (filter === 'active') return !todo.completed;
+    if (filter === 'completed') return todo.completed;
+    return true;
+  });
 
   const handleAdd = () => {
     if (task.trim()) {
@@ -67,8 +74,16 @@ const App = () => {
         onCancel={handleCancelEdit}
       />
 
+      <div className="todo-filters" role="group" aria-label="Filter tasks">
+        {['all', 'active', 'completed'].map((option) => (
+          <button key={option} aria-pressed={filter === option} onClick={() => setFilter(option)}>
+            {option[0].toUpperCase() + option.slice(1)}
+          </button>
+        ))}
+      </div>
+
       <ol>
-        {todos.map((todo) => (
+        {visibleTodos.map((todo) => (
           <TodoItem key={todo.id} todo={todo} onEdit={handleEdit}
             onDelete={handleDelete} onToggle={(id) => dispatch(toggleTodo(id))} />
         ))}
