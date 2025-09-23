@@ -44,3 +44,6 @@
 .delete-dialog { padding: 1.25rem; border: 0; border-radius: .5rem; }
 .delete-dialog::backdrop { background: rgb(0 0 0 / 45%); }
 .dialog-actions { justify-content: flex-end; }
+
+.todo-label { display: flex; align-items: center; gap: .5rem; flex: 1 1 12rem; min-width: 0; }
+.is-complete { text-decoration: line-through; }

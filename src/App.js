@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addTodo, deleteTodo, editTodo, selectTodos } from './features/todos/todoSlice';
+import { addTodo, deleteTodo, editTodo, selectTodos, toggleTodo } from './features/todos/todoSlice';
 
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import TodoItem from './components/TodoItem';
@@ -69,7 +69,8 @@ const App = () => {
 
       <ol>
         {todos.map((todo) => (
-          <TodoItem key={todo.id} todo={todo} onEdit={handleEdit} onDelete={handleDelete} />
+          <TodoItem key={todo.id} todo={todo} onEdit={handleEdit}
+            onDelete={handleDelete} onToggle={(id) => dispatch(toggleTodo(id))} />
         ))}
       </ol>
 
