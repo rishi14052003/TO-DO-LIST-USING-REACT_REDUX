@@ -16,6 +16,7 @@ const App = () => {
   const dispatch = useDispatch();
   const todos = useSelector(selectTodos);
 
+  const remaining = todos.filter((todo) => !todo.completed).length;
   const visibleTodos = todos.filter((todo) => {
     if (filter === 'active') return !todo.completed;
     if (filter === 'completed') return todo.completed;
@@ -82,6 +83,7 @@ const App = () => {
         ))}
       </div>
 
+      <p aria-live="polite">{remaining} {remaining === 1 ? 'task' : 'tasks'} remaining</p>
       <ol>
         {visibleTodos.map((todo) => (
           <TodoItem key={todo.id} todo={todo} onEdit={handleEdit}
