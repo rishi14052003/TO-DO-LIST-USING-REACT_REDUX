@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addTodo, deleteTodo, editTodo, selectTodos, toggleTodo } from './features/todos/todoSlice';
+import { addTodo, deleteTodo, editTodo, selectTodos, toggleTodo, restoreTodo } from './features/todos/todoSlice';
 
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import TodoItem from './components/TodoItem';
@@ -8,6 +8,13 @@ import './App.css';
 import TodoInput from './components/TodoInput';
 
 const App = () => {
+  const [lastDeleted, setLastDeleted] = useState(null);
+  useEffect(() => {
+    if (!lastDeleted) return;
+    const timeout = setTimeout(() => setLastDeleted(null), 5000);
+    return () => clearTimeout(timeout);
+  }, [lastDeleted]);
+
   const [filter, setFilter] = useState('all');
   const [task, setTask] = useState('');
   const [editTaskId, setEditTaskId] = useState(null);
@@ -35,10 +42,13 @@ const App = () => {
   };
 
   const confirmDelete = () => {
-    if (deleteConfirmId !== null) {
+    const index = todos.findIndex((todo) => todo.id === deleteConfirmId);
+    if (index !== -1) {
+      setLastDeleted({ todo: todos[index], index });
       dispatch(deleteTodo(deleteConfirmId));
-      setDeleteConfirmId(null);
+      if (editTaskId === deleteConfirmId) handleCancelEdit();
     }
+    setDeleteConfirmId(null);
   };
 
   const cancelDelete = () => {
@@ -91,6 +101,15 @@ const App = () => {
         ))}
       </ol>
 
+      {lastDeleted && (
+        <div className="undo-toast">
+          <span role="status">Task deleted.</span>
+          <button onClick={() => {
+            dispatch(restoreTodo(lastDeleted));
+            setLastDeleted(null);
+          }}>Undo</button>
+        </div>
+      )}
       {deleteConfirmId !== null && (
         <DeleteConfirmModal onConfirm={confirmDelete} onCancel={cancelDelete} />
       )}

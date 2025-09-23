@@ -15,6 +15,12 @@ const todoSlice = createSlice({
     deleteTodo: (state, action) => {
       return state.filter(todo => todo.id !== action.payload);
     },
+    restoreTodo: (state, action) => {
+      const { todo, index } = action.payload;
+      if (!state.some((item) => item.id === todo.id)) {
+        state.splice(index, 0, todo);
+      }
+    },
     toggleTodo: (state, action) => {
       const todo = state.find(todo => todo.id === action.payload);
       if (todo) todo.completed = !todo.completed;
@@ -29,6 +35,6 @@ const todoSlice = createSlice({
   },
 });
 
-export const { addTodo, deleteTodo, editTodo, toggleTodo } = todoSlice.actions;
+export const { addTodo, deleteTodo, editTodo, toggleTodo, restoreTodo } = todoSlice.actions;
 export const selectTodos = (state) => state.todos;
 export default todoSlice.reducer;

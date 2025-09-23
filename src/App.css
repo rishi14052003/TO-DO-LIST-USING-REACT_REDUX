@@ -50,3 +50,17 @@
 
 .todo-filters { display: flex; gap: .5rem; margin-block: 1rem .5rem; }
 .todo-filters [aria-pressed="true"] { background: #234c78; color: white; }
+
+.undo-toast {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  border: 1px solid #8b98a5;
+  border-radius: .5rem;
+  background: #fff;
+}
