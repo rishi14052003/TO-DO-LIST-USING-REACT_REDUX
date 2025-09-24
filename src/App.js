@@ -94,12 +94,21 @@ const App = () => {
       </div>
 
       <p aria-live="polite">{remaining} {remaining === 1 ? 'task' : 'tasks'} remaining</p>
-      <ol>
-        {visibleTodos.map((todo) => (
-          <TodoItem key={todo.id} todo={todo} onEdit={handleEdit}
-            onDelete={handleDelete} onToggle={(id) => dispatch(toggleTodo(id))} />
-        ))}
-      </ol>
+      {visibleTodos.length === 0 ? (
+        <p>{todos.length === 0 ? 'No tasks yet. Add one above!' : 'No tasks match this filter.'}</p>
+      ) : (
+        <ol>
+          {visibleTodos.map((todo) => (
+            <TodoItem
+              key={todo.id}
+              todo={todo}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+              onToggle={(id) => dispatch(toggleTodo(id))}
+            />
+          ))}
+        </ol>
+      )}
 
       {lastDeleted && (
         <div className="undo-toast">
