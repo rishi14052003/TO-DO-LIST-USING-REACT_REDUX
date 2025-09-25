@@ -15,6 +15,7 @@ const App = () => {
     return () => clearTimeout(timeout);
   }, [lastDeleted]);
 
+  const [dark, setDark] = useState(false);
   const [filter, setFilter] = useState('all');
   const [task, setTask] = useState('');
   const [editTaskId, setEditTaskId] = useState(null);
@@ -74,8 +75,11 @@ const App = () => {
   };
 
   return (
-    <div className="todo-app">
-      <h2>TO-DO LIST</h2>
+    <div className={dark ? 'todo-app dark' : 'todo-app'}>
+      <header className="todo-header">
+        <h2>TO-DO LIST</h2>
+        <button aria-pressed={dark} onClick={() => setDark(!dark)}>Dark mode</button>
+      </header>
 
       <TodoInput
         task={task}

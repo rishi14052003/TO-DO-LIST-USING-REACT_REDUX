@@ -1,9 +1,16 @@
 .todo-app {
+  --page: #f5f7fa;
+  --text: #202c38;
+  --surface: #fff;
+  --border: #8b98a5;
+  --focus: #246ac2;
+  --selected: #234c78;
+  color-scheme: light;
   box-sizing: border-box;
   min-height: 100vh;
   padding: 1.25rem;
-  background: #f5f7fa;
-  color: #202c38;
+  background: var(--page);
+  color: var(--text);
 }
 
 .todo-app > * {
@@ -31,16 +38,16 @@
 .todo-app ol { padding: 0; }
 
 .todo-app button, .todo-input input, .todo-app select {
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   padding: .45rem .75rem;
-  border: 1px solid #8b98a5;
+  border: 1px solid var(--border);
   border-radius: .4rem;
 }
 
 .todo-app button { cursor: pointer; }
-.todo-app :focus-visible { outline: 3px solid #246ac2; outline-offset: 2px; }
-.todo-item { margin-block: .625rem; background: #fff; border-radius: .5rem; padding: .75rem; }
+.todo-app :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.todo-item { margin-block: .625rem; background: var(--surface); border-radius: .5rem; padding: .75rem; }
 .delete-dialog { padding: 1.25rem; border: 0; border-radius: .5rem; }
 .delete-dialog::backdrop { background: rgb(0 0 0 / 45%); }
 .dialog-actions { justify-content: flex-end; }
@@ -49,7 +56,7 @@
 .is-complete { text-decoration: line-through; }
 
 .todo-filters { display: flex; gap: .5rem; margin-block: 1rem .5rem; }
-.todo-filters [aria-pressed="true"] { background: #234c78; color: white; }
+.todo-filters [aria-pressed="true"] { background: var(--selected); color: white; }
 
 .undo-toast {
   position: fixed;
@@ -60,9 +67,22 @@
   align-items: center;
   gap: .75rem;
   padding: .5rem .75rem;
-  border: 1px solid #8b98a5;
+  border: 1px solid var(--border);
   border-radius: .5rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .todo-app button:disabled { opacity: .55; cursor: default; }
+
+.todo-app.dark {
+  --page: #151d26;
+  --text: #ebf1f6;
+  --surface: #24303d;
+  --border: #718394;
+  --focus: #93c7ff;
+  --selected: #345f8b;
+  color-scheme: dark;
+}
+
+.todo-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.delete-dialog { background: var(--surface); color: var(--text); }
