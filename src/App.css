@@ -86,3 +86,15 @@
 
 .todo-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .delete-dialog { background: var(--surface); color: var(--text); }
+
+.todo-sort { margin-block: .75rem; }
+.priority-badge {
+  border-radius: 1rem;
+  padding: .15rem .65rem;
+  font-size: .85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.priority-low { background: #d7efde; color: #18572e; }
+.priority-medium { background: #fff0bf; color: #684600; }
+.priority-high { background: #ffe0d8; color: #852919; }

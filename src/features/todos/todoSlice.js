@@ -1,12 +1,15 @@
 import { createSlice, nanoid } from '@reduxjs/toolkit';
 
+import { normalizePriority } from './priority';
+
 const todoSlice = createSlice({
   name: 'todos',
   initialState: [],
   reducers: {
     addTodo: {
-      prepare(text) {
-        return { payload: { id: nanoid(), text } };
+      prepare(input) {
+        const { text, priority } = typeof input === 'string' ? { text: input } : input;
+        return { payload: { id: nanoid(), text, priority: normalizePriority(priority) } };
       },
       reducer(state, action) {
         state.push({ ...action.payload, completed: false });
@@ -26,10 +29,11 @@ const todoSlice = createSlice({
       if (todo) todo.completed = !todo.completed;
     },
     editTodo: (state, action) => {
-      const { id, newText } = action.payload;
+      const { id, newText, priority } = action.payload;
       const todo = state.find(todo => todo.id === id);
       if (todo) {
         todo.text = newText;
+        if (priority !== undefined) todo.priority = normalizePriority(priority);
       }
     },
   },

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addTodo, deleteTodo, editTodo, selectTodos, toggleTodo, restoreTodo } from './features/todos/todoSlice';
-
+import { comparePriority } from './features/todos/priority';
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import TodoItem from './components/TodoItem';
-import './App.css';
 import TodoInput from './components/TodoInput';
+import './App.css';
 
 const App = () => {
   const [lastDeleted, setLastDeleted] = useState(null);
@@ -17,6 +17,8 @@ const App = () => {
 
   const [dark, setDark] = useState(false);
   const [filter, setFilter] = useState('all');
+  const [sort, setSort] = useState('added');
+  const [priority, setPriority] = useState('medium');
   const [task, setTask] = useState('');
   const [editTaskId, setEditTaskId] = useState(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
@@ -31,15 +33,14 @@ const App = () => {
     return true;
   });
 
+  if (sort === 'priority') visibleTodos.sort(comparePriority);
+
   const handleAdd = () => {
     if (task.trim()) {
-      dispatch(addTodo(task));
+      dispatch(addTodo({ text: task.trim(), priority }));
+      setPriority('medium');
       setTask('');
     }
-  };
-
-  const handleDelete = (id) => {
-    setDeleteConfirmId(id); 
   };
 
   const confirmDelete = () => {
@@ -52,24 +53,21 @@ const App = () => {
     setDeleteConfirmId(null);
   };
 
-  const cancelDelete = () => {
-    setDeleteConfirmId(null); 
-  };
-
-  const handleEdit = (id, text) => {
-    setEditTaskId(id);
-    setTask(text);
+  const handleEdit = (todo) => {
+    setEditTaskId(todo.id);
+    setTask(todo.text);
+    setPriority(todo.priority);
   };
 
   const handleEditSave = () => {
     if (task.trim() && editTaskId !== null) {
-      dispatch(editTodo({ id: editTaskId, newText: task }));
-      setEditTaskId(null);
-      setTask('');
+      dispatch(editTodo({ id: editTaskId, newText: task.trim(), priority }));
+      handleCancelEdit();
     }
   };
 
   const handleCancelEdit = () => {
+    setPriority('medium');
     setEditTaskId(null);
     setTask('');
   };
@@ -84,6 +82,8 @@ const App = () => {
       <TodoInput
         task={task}
         onChange={setTask}
+        priority={priority}
+        onPriorityChange={setPriority}
         editing={editTaskId !== null}
         onSubmit={editTaskId === null ? handleAdd : handleEditSave}
         onCancel={handleCancelEdit}
@@ -98,6 +98,15 @@ const App = () => {
       </div>
 
       <p aria-live="polite">{remaining} {remaining === 1 ? 'task' : 'tasks'} remaining</p>
+      <div className="todo-sort">
+        <label>
+          Sort by{' '}
+          <select value={sort} onChange={(event) => setSort(event.target.value)}>
+            <option value="added">Order added</option>
+            <option value="priority">Priority (high first)</option>
+          </select>
+        </label>
+      </div>
       {visibleTodos.length === 0 ? (
         <p>{todos.length === 0 ? 'No tasks yet. Add one above!' : 'No tasks match this filter.'}</p>
       ) : (
@@ -107,7 +116,7 @@ const App = () => {
               key={todo.id}
               todo={todo}
               onEdit={handleEdit}
-              onDelete={handleDelete}
+              onDelete={setDeleteConfirmId}
               onToggle={(id) => dispatch(toggleTodo(id))}
             />
           ))}
@@ -124,7 +133,7 @@ const App = () => {
         </div>
       )}
       {deleteConfirmId !== null && (
-        <DeleteConfirmModal onConfirm={confirmDelete} onCancel={cancelDelete} />
+        <DeleteConfirmModal onConfirm={confirmDelete} onCancel={() => setDeleteConfirmId(null)} />
       )}
     </div>
   );

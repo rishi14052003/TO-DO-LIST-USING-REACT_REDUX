@@ -1,3 +1,5 @@
+import { normalizePriority } from '../features/todos/priority';
+
 const storageKey = 'react-redux-todo-list.todos';
 
 export function loadTodos() {
@@ -6,7 +8,7 @@ export function loadTodos() {
     if (!Array.isArray(saved)) return [];
     return saved.filter((todo) => todo && typeof todo.text === 'string' &&
       (typeof todo.id === 'string' || typeof todo.id === 'number'))
-      .map((todo) => ({ ...todo, completed: todo.completed === true }));
+      .map((todo) => ({ ...todo, completed: todo.completed === true, priority: normalizePriority(todo.priority) }));
   } catch {
     return [];
   }
