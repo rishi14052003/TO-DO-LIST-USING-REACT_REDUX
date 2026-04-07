@@ -5,6 +5,6 @@ import App from './App';
 
 test('shows the todo list and task input', () => {
   render(<Provider store={store}><App /></Provider>);
-  expect(screen.getByRole('heading', { name: /to-do list/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /task orbit/i })).toBeInTheDocument();
   expect(screen.getByRole('textbox')).toBeInTheDocument();
 });

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Pencil, Trash2 } from 'lucide-react';
 
 export default function TodoItem({ todo, onEdit, onDelete, onToggle }) {
   return (
@@ -8,8 +9,8 @@ export default function TodoItem({ todo, onEdit, onDelete, onToggle }) {
         <span className={todo.completed ? 'todo-text is-complete' : 'todo-text'}>{todo.text}</span>
       </label>
       <span className={'priority-badge priority-' + todo.priority}>{todo.priority}</span>
-      <button onClick={() => onEdit(todo)}>Edit</button>
-      <button onClick={() => onDelete(todo.id)}>Delete</button>
+      <button className="icon-button" aria-label="Edit" title="Edit task" onClick={() => onEdit(todo)}><Pencil size={15}/></button>
+      <button className="icon-button delete-button" aria-label="Delete" title="Delete task" onClick={() => onDelete(todo.id)}><Trash2 size={15}/></button>
     </li>
   );
 }
