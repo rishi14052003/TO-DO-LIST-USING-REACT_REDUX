@@ -16,7 +16,6 @@
 .metrics, .todo-item, .todo-label, .dialog-actions, .undo-toast { display: flex; align-items: center; }
 .masthead { min-height: 86px; justify-content: space-between; gap: 1rem; }
 .identity { gap: 10px; }
-.identity strong, h1, h2, .metric strong, .empty-state p { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; }
 .identity strong { font-size: 26px; letter-spacing: -1.6px; font-weight: 800; }
 .brand-icon, .theme-toggle, .tile-icon, .icon-button { display: inline-grid; place-items: center; }
 .brand-icon { background: #352747; border-radius: 11px; color: #e3c8ff; width: 34px; height: 34px; }
@@ -38,7 +37,7 @@
   color: #fcf8ff; min-height: 314px; display: flex; align-items: center;
 }
 .hero-content { position: relative; z-index: 1; padding: 40px clamp(24px,4.3vw,62px); pointer-events: none; }
-.hero-date { gap: 9px; font-family: ui-monospace, Consolas, monospace; text-transform: uppercase; font-size: 11px; letter-spacing: .11em; color: #ded0ed; }
+.hero-date { gap: 9px; text-transform: uppercase; font-size: 11px; letter-spacing: .11em; color: #ded0ed; }
 .hero h1 { margin: 20px 0 26px; padding: .04em .08em .08em 0; font-size: clamp(60px,7.9vw,112px); line-height: .96; letter-spacing: -.071em; font-weight: 650; overflow: hidden; }
 .hero-word { display: inline-block; }
 .hero-word.accent { color: #d9b6ff; }
